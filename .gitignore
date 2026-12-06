@@ -6,3 +6,6 @@ arm
 
 # macOS
 .DS_Store
+
+# Release zip
+Snowfall.zip

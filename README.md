@@ -28,12 +28,23 @@
 - 💤 **Pause and melt** – stop the snow and watch it melt away.
 - 💻 **Runs on Intel Macs too** – one Swift file, no Xcode project needed.
 
-## Requirements
+## Download
+
+**[⬇️ Download Snowfall.zip](https://github.com/shahadbayamin/Snowfall/releases/latest/download/Snowfall.zip)** (works on Intel and Apple Silicon)
+
+1. Unzip it and drag **Snowfall.app** into your **Applications** folder.
+2. Open it. The first time, macOS will say it can't verify the developer, because the app isn't notarized by Apple.
+   Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. You only do this once.
+3. Allow **Accessibility** when asked, so the snow can sit on your Dock.
+
+## Build it yourself
+
+### Requirements
 
 - macOS 12 or later (Intel or Apple Silicon)
 - Xcode Command Line Tools (`xcode-select --install`)
 
-## Build & run
+### Build & run
 
 ```bash
 git clone https://github.com/shahadbayamin/Snowfall.git

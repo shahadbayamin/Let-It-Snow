@@ -9,7 +9,16 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp AppIcon.icns "$APP/Contents/Resources/AppIcon.icns" 2>/dev/null || true
 
 echo "Compiling..."
-swiftc -O Snowfall.swift -o "$APP/Contents/MacOS/Snowfall" -framework Cocoa
+# Universal app: runs on Intel and Apple Silicon. Falls back to this Mac's type if one fails.
+TMP="$(mktemp -d)"
+if swiftc -O Snowfall.swift -target x86_64-apple-macos12 -o "$TMP/x86" -framework Cocoa &&
+   swiftc -O Snowfall.swift -target arm64-apple-macos12  -o "$TMP/arm" -framework Cocoa; then
+  lipo -create "$TMP/x86" "$TMP/arm" -output "$APP/Contents/MacOS/Snowfall"
+else
+  echo "(building for this Mac only)"
+  swiftc -O Snowfall.swift -o "$APP/Contents/MacOS/Snowfall" -framework Cocoa
+fi
+rm -rf "$TMP"
 
 cat > "$APP/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
