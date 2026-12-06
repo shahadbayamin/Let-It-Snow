@@ -87,6 +87,15 @@ Uninstall Snowfall.command  double-click: remove it
 AppIcon.icns                the app icon
 ```
 
+## Credits
+
+The idea comes from **[Snowfall](https://snowfallmac.com)**, a paid Mac app by another developer.
+It only runs on Apple Silicon Macs, so I made this small version for my Intel Mac.
+This project is not affiliated with it, and none of its code or artwork is used here.
+If you have an Apple Silicon Mac and enjoy the idea, go support the original! ❄️
+
+Built with the help of [Claude](https://claude.ai).
+
 ## License
 
-MIT – see [LICENSE](LICENSE).
+The code in this repository is MIT licensed – see [LICENSE](LICENSE).
