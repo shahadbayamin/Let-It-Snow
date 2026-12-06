@@ -20,8 +20,6 @@
   <img src="assets/demo.gif" width="800" alt="Snow piling up on a window, then brushed away with the mouse">
 </p>
 
-<p align="center"><a href="assets/demo.mp4">▶️ Watch the full demo video</a></p>
-
 ---
 
 ## Features
