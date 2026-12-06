@@ -16,6 +16,10 @@
   <img src="https://img.shields.io/badge/Swift-AppKit-orange" alt="Swift + AppKit">
 </p>
 
+<p align="center">
+  <img src="assets/demo.gif" width="800" alt="Snow piling up on a window, then brushed away with the mouse">
+</p>
+
 ---
 
 ## Features
