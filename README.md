@@ -99,4 +99,5 @@ Built with the help of [Claude](https://claude.ai).
 
 ## License
 
-The code in this repository is MIT licensed – see [LICENSE](LICENSE).
+© 2026 Shahad Bayamin. All rights reserved.
+The app is free to download and use. The code may not be copied, reused or sold without permission – see [LICENSE](LICENSE).
