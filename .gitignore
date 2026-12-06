@@ -1,11 +1,11 @@
 # Build output
-Snowfall.app/
+*.app/
 *.o
 x86
 arm
 
+# Release zip
+*.zip
+
 # macOS
 .DS_Store
-
-# Release zip
-Snowfall.zip

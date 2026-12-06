@@ -1,4 +1,4 @@
-// Snowfall (DIY) — snow that falls over your Mac desktop and piles up on windows and the Dock.
+// Let It Snow — snow that falls over your Mac desktop and piles up on windows and the Dock.
 // Works on Intel and Apple Silicon. Build with ./build.sh
 
 import Cocoa
@@ -474,7 +474,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let canvas = NSSize(width: side, height: side)
         let img = NSImage(size: canvas, flipped: false) { rect in
             let config = NSImage.SymbolConfiguration(pointSize: 64, weight: .semibold)
-            if let sym = NSImage(systemSymbolName: "snowflake", accessibilityDescription: "Snowfall")?
+            if let sym = NSImage(systemSymbolName: "snowflake", accessibilityDescription: "Let It Snow")?
                 .withSymbolConfiguration(config) {
                 // Scale the symbol to fit the square, keeping its shape.
                 let s = sym.size
@@ -490,7 +490,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             return true
         }
         img.isTemplate = true            // follows the menu bar colour (light/dark)
-        img.accessibilityDescription = "Snowfall"
+        img.accessibilityDescription = "Let It Snow"
         return img
     }
 

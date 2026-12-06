@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/icon.png" width="160" alt="Snowfall icon">
+  <img src="assets/icon.png" width="160" alt="Let It Snow icon">
 </p>
 
-<h1 align="center">Snowfall ❄️</h1>
+<h1 align="center">Let It Snow ❄️</h1>
 
 <p align="center">
   A tiny macOS menu-bar app that makes it snow on your desktop.<br>
@@ -30,9 +30,9 @@
 
 ## Download
 
-**[⬇️ Download Snowfall.zip](https://github.com/shahadbayamin/Snowfall/releases/latest/download/Snowfall.zip)** (works on Intel and Apple Silicon)
+**[⬇️ Download LetItSnow.zip](https://github.com/shahadbayamin/LetItSnow/releases/latest/download/LetItSnow.zip)** (works on Intel and Apple Silicon)
 
-1. Unzip it and drag **Snowfall.app** into your **Applications** folder.
+1. Unzip it and drag **Let It Snow.app** into your **Applications** folder.
 2. Open it. The first time, macOS will say it can't verify the developer, because the app isn't notarized by Apple.
    Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. You only do this once.
 3. Allow **Accessibility** when asked, so the snow can sit on your Dock.
@@ -47,22 +47,22 @@
 ### Build & run
 
 ```bash
-git clone https://github.com/shahadbayamin/Snowfall.git
-cd Snowfall
+git clone https://github.com/shahadbayamin/LetItSnow.git
+cd LetItSnow
 bash build.sh
-open Snowfall.app
+open "Let It Snow.app"
 ```
 
-Or just double-click **`Build Snowfall.command`** in Finder.
+Or just double-click **`Build Let It Snow.command`** in Finder.
 
 ## Install
 
-Double-click **`Install Snowfall.command`**. It copies the app to `/Applications` and starts it automatically at login.
-To remove it, double-click **`Uninstall Snowfall.command`**.
+Double-click **`Install Let It Snow.command`**. It copies the app to `/Applications` and starts it automatically at login.
+To remove it, double-click **`Uninstall Let It Snow.command`**.
 
 ## Permissions
 
-To let the snow sit on the Dock, Snowfall asks for **Accessibility** access
+To let the snow sit on the Dock, Let It Snow asks for **Accessibility** access
 (System Settings → Privacy & Security → Accessibility). It only reads where the Dock is on screen, never what's in it.
 Without the permission it still snows, and the snow piles up along the bottom of the screen.
 
@@ -79,12 +79,13 @@ Without the permission it still snows, and the snow piles up along the bottom of
 ## Project structure
 
 ```
-Snowfall.swift              the whole app
-build.sh                    builds Snowfall.app with swiftc
-Build Snowfall.command      double-click: build and run
-Install Snowfall.command    double-click: install to /Applications + start at login
-Uninstall Snowfall.command  double-click: remove it
-AppIcon.icns                the app icon
+LetItSnow.swift                the whole app
+build.sh                       builds "Let It Snow.app" with swiftc
+Build Let It Snow.command      double-click: build and run
+Install Let It Snow.command    double-click: install to /Applications + start at login
+Uninstall Let It Snow.command  double-click: remove it
+Make Release.command           double-click: build LetItSnow.zip for a download
+AppIcon.icns                   the app icon
 ```
 
 ## Credits

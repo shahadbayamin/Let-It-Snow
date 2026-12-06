@@ -1,13 +1,13 @@
 #!/bin/bash
-# Builds Snowfall and packs it into Snowfall.zip, ready to upload as a download.
+# Builds Let It Snow and packs it into LetItSnow.zip, ready to upload as a download.
 cd "$(dirname "$0")"
 echo "❄️  تجهيز نسخة للتحميل..."
 if bash build.sh; then
-  rm -f Snowfall.zip
-  ditto -c -k --keepParent Snowfall.app Snowfall.zip
+  rm -f LetItSnow.zip Snowfall.zip
+  ditto -c -k --keepParent "Let It Snow.app" LetItSnow.zip
   echo ""
-  echo "✅ جاهز: Snowfall.zip"
-  lipo -archs Snowfall.app/Contents/MacOS/Snowfall
+  echo "✅ جاهز: LetItSnow.zip"
+  lipo -archs "Let It Snow.app/Contents/MacOS/LetItSnow"
 else
   echo "❌ صار خطأ وقت البناء. انسخ الرسالة اللي فوق وأرسلها لي."
 fi
