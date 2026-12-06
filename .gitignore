@@ -9,3 +9,7 @@ arm
 
 # macOS
 .DS_Store
+
+# Local helpers
+_diagnose/
+_to_delete/

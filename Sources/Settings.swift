@@ -12,9 +12,11 @@ enum Intensity: Int, CaseIterable {
 enum Tuning {
     static let windowPileMax: CGFloat = 40     // how tall snow can get on a window
     static let groundPileMax: CGFloat = 60     // how tall snow can get on the Dock / screen bottom
+    static let iconPileMax: CGFloat = 16       // snow caps on icons and widgets
     static let landAmount: CGFloat = 1.2       // how much each flake adds (bigger = piles up faster)
     static let maxFlakesPerScreen = 3000
     static let framesPerSecond: Double = 30
     static let windowScanInterval: Double = 0.25
-    static let dockScanInterval: Double = 1.0
+    static let dockScanInterval: Double = 0.3      // also notices Launchpad opening
+    static let desktopIconScanInterval: Double = 2.0
 }

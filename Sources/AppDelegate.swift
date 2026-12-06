@@ -20,6 +20,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var lastTick = CACurrentMediaTime()
     private var lastWindowScan: CFTimeInterval = 0
     private var lastDockScan: CFTimeInterval = 0
+    private var lastIconScan: CFTimeInterval = 0
     private var mouse = NSEvent.mouseLocation
     private var mouseVel = CGPoint.zero
 
@@ -67,6 +68,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         lastWindowScan = 0
         lastDockScan = 0
+        lastIconScan = 0
     }
 
     // MARK: Timer (stops whenever there's nothing to do)
@@ -107,6 +109,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if now - lastDockScan > Tuning.dockScanInterval {
             lastDockScan = now
             tracker.scanDock()
+            rescanned = true
+        }
+        if now - lastIconScan > Tuning.desktopIconScanInterval {
+            lastIconScan = now
+            tracker.scanDesktopIcons()
             rescanned = true
         }
 
