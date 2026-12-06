@@ -30,7 +30,7 @@
 
 ## Download
 
-**[⬇️ Download LetItSnow.zip](https://github.com/shahadbayamin/LetItSnow/releases/latest/download/LetItSnow.zip)** (works on Intel and Apple Silicon)
+**[⬇️ Download LetItSnow.zip](https://github.com/shahadbayamin/Let-It-Snow/releases/latest/download/LetItSnow.zip)** (works on Intel and Apple Silicon)
 
 1. Unzip it and drag **Let It Snow.app** into your **Applications** folder.
 2. Open it. The first time, macOS will say it can't verify the developer, because the app isn't notarized by Apple.
@@ -47,8 +47,8 @@
 ### Build & run
 
 ```bash
-git clone https://github.com/shahadbayamin/LetItSnow.git
-cd LetItSnow
+git clone https://github.com/shahadbayamin/Let-It-Snow.git
+cd Let-It-Snow
 bash build.sh
 open "Let It Snow.app"
 ```
