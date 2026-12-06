@@ -1,0 +1,8 @@
+# Build output
+Snowfall.app/
+*.o
+x86
+arm
+
+# macOS
+.DS_Store

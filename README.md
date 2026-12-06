@@ -1,0 +1,81 @@
+<p align="center">
+  <img src="assets/icon.png" width="160" alt="Snowfall icon">
+</p>
+
+<h1 align="center">Snowfall ❄️</h1>
+
+<p align="center">
+  A tiny macOS menu-bar app that makes it snow on your desktop.<br>
+  The snow piles up on your windows and your Dock, slides off when you move them,<br>
+  and scatters when you sweep your mouse through it.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-12%2B-blue" alt="macOS 12+">
+  <img src="https://img.shields.io/badge/Intel%20%26%20Apple%20Silicon-supported-brightgreen" alt="Intel and Apple Silicon">
+  <img src="https://img.shields.io/badge/Swift-AppKit-orange" alt="Swift + AppKit">
+</p>
+
+---
+
+## Features
+
+- 🌨️ **Snow over everything** – flakes drift over all your apps, and clicks go right through.
+- 🏔️ **It piles up** – snow settles on top of windows and on the Dock, matching its exact width.
+- 🪟 **Move a window, it falls** – drag or close a window and its snow slides off.
+- 🖱️ **Brush it away** – sweep the mouse through the snow and it scatters.
+- 🌪️ **Light, Normal or Blizzard** – pick the intensity from the menu bar.
+- 💤 **Pause and melt** – stop the snow and watch it melt away.
+- 💻 **Runs on Intel Macs too** – one Swift file, no Xcode project needed.
+
+## Requirements
+
+- macOS 12 or later (Intel or Apple Silicon)
+- Xcode Command Line Tools (`xcode-select --install`)
+
+## Build & run
+
+```bash
+git clone https://github.com/shahadbayamin/Snowfall.git
+cd Snowfall
+bash build.sh
+open Snowfall.app
+```
+
+Or just double-click **`Build Snowfall.command`** in Finder.
+
+## Install
+
+Double-click **`Install Snowfall.command`**. It copies the app to `/Applications` and starts it automatically at login.
+To remove it, double-click **`Uninstall Snowfall.command`**.
+
+## Permissions
+
+To let the snow sit on the Dock, Snowfall asks for **Accessibility** access
+(System Settings → Privacy & Security → Accessibility). It only reads where the Dock is on screen, never what's in it.
+Without the permission it still snows, and the snow piles up along the bottom of the screen.
+
+## How it works
+
+| Piece | What it does |
+|---|---|
+| Transparent overlay window | A borderless, click-through `NSWindow` above everything, on every Space |
+| `CGWindowListCopyWindowInfo` | Finds the other apps' windows so snow can land on them |
+| Accessibility API | Reads the Dock's exact position and size |
+| Snow piles | Each surface is a row of columns that fill up, with snow sliding to lower neighbours |
+| Core Graphics | Draws the flakes and the piles at 30 fps |
+
+## Project structure
+
+```
+Snowfall.swift              the whole app
+build.sh                    builds Snowfall.app with swiftc
+Build Snowfall.command      double-click: build and run
+Install Snowfall.command    double-click: install to /Applications + start at login
+Uninstall Snowfall.command  double-click: remove it
+AppIcon.icns                the app icon
+```
+
+## License
+
+MIT – see [LICENSE](LICENSE).
