@@ -26,7 +26,9 @@
 - 🖱️ **Brush it away** – sweep the mouse through the snow and it scatters.
 - 🌪️ **Light, Normal or Blizzard** – pick the intensity from the menu bar.
 - 💤 **Pause and melt** – stop the snow and watch it melt away.
-- 💻 **Runs on Intel Macs too** – one Swift file, no Xcode project needed.
+- 🖥️ **Every screen** – snow falls on all your displays, not just the main one.
+- 🔋 **Easy on the battery** – flakes are pre-drawn sprites, drawing happens off the main thread, and it stops completely when your screen sleeps or locks, or once paused snow has melted.
+- 💻 **Runs on Intel Macs too** – a few Swift files, no Xcode project needed.
 
 ## Download
 
@@ -70,16 +72,23 @@ Without the permission it still snows, and the snow piles up along the bottom of
 
 | Piece | What it does |
 |---|---|
-| Transparent overlay window | A borderless, click-through `NSWindow` above everything, on every Space |
+| Transparent overlay windows | One borderless, click-through `NSWindow` per screen, above everything, on every Space |
 | `CGWindowListCopyWindowInfo` | Finds the other apps' windows so snow can land on them |
 | Accessibility API | Reads the Dock's exact position and size |
 | Snow piles | Each surface is a row of columns that fill up, with snow sliding to lower neighbours |
-| Core Graphics | Draws the flakes and the piles at 30 fps |
+| Core Graphics | Draws the piles and copies pre-drawn flake sprites, up to 30 fps, off the main thread |
+| Power saving | The timer stops when screens sleep, the session locks, or there is nothing left to draw |
 
 ## Project structure
 
 ```
-LetItSnow.swift                the whole app
+Sources/
+  main.swift                   entry point
+  AppDelegate.swift            windows per screen, menu bar, timer, sleep/wake
+  SnowView.swift               snow simulation and drawing for one screen
+  WindowTracker.swift          finds other windows and the Dock
+  Pile.swift                   snowflakes and snow piles
+  Settings.swift               intensity and tuning values
 build.sh                       builds "Let It Snow.app" with swiftc
 Build Let It Snow.command      double-click: build and run
 Install Let It Snow.command    double-click: install to /Applications + start at login

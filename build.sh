@@ -11,12 +11,12 @@ cp AppIcon.icns "$APP/Contents/Resources/AppIcon.icns" 2>/dev/null || true
 echo "Compiling..."
 # Universal app: runs on Intel and Apple Silicon. Falls back to this Mac's type if one fails.
 TMP="$(mktemp -d)"
-if swiftc -O LetItSnow.swift -target x86_64-apple-macos12 -o "$TMP/x86" -framework Cocoa &&
-   swiftc -O LetItSnow.swift -target arm64-apple-macos12  -o "$TMP/arm" -framework Cocoa; then
+if swiftc -O Sources/*.swift -target x86_64-apple-macos12 -o "$TMP/x86" -framework Cocoa &&
+   swiftc -O Sources/*.swift -target arm64-apple-macos12  -o "$TMP/arm" -framework Cocoa; then
   lipo -create "$TMP/x86" "$TMP/arm" -output "$APP/Contents/MacOS/LetItSnow"
 else
   echo "(building for this Mac only)"
-  swiftc -O LetItSnow.swift -o "$APP/Contents/MacOS/LetItSnow" -framework Cocoa
+  swiftc -O Sources/*.swift -o "$APP/Contents/MacOS/LetItSnow" -framework Cocoa
 fi
 rm -rf "$TMP"
 
