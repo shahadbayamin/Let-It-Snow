@@ -18,7 +18,6 @@ final class SnowView: NSView {
     private var accumulator: Double = 0
     private var time: CGFloat = 0
     private var hasDrawnSomething = false
-    private var launchpadPileIDs = Set<Int>()
 
     /// Pre-drawn flakes, one per size, so each frame is a quick image copy instead of a blur.
     private static let spriteSizes: [CGFloat] = stride(from: 1.0, through: 3.4, by: 0.2).map { CGFloat($0) }
@@ -57,34 +56,25 @@ final class SnowView: NSView {
     // MARK: Following windows and the Dock
 
     func sync(with tracker: WindowTracker) {
-        // Everything snow can land on, front to back. While Launchpad is open it covers
-        // the windows, so only its icons count (the window piles wait, hidden, until it closes).
-        let front: [WindowTracker.Surface] = tracker.launchpadOpen
-            ? tracker.launchpadIcons
-            : tracker.windows + tracker.desktopIcons
-        let hidden: [WindowTracker.Surface] = tracker.launchpadOpen
-            ? tracker.windows + tracker.desktopIcons
-            : []
-
+        // Everything snow can land on, front to back.
+        let surfaces = tracker.windows + tracker.desktopIcons
         var current: [Int: CGRect] = [:]
-        for s in front + hidden { current[s.id] = s.frame }
+        for s in surfaces { current[s.id] = s.frame }
 
         // Surface moved, resized or gone → its snow falls off.
-        // (Launchpad icons just vanish with Launchpad.)
         for (id, p) in piles {
             if let f = current[id], let old = pileFrames[id],
                abs(f.minX - old.minX) < 0.5, abs(f.maxY - old.maxY) < 0.5, abs(f.width - old.width) < 0.5 {
                 continue
             }
-            if !(launchpadPileIDs.contains(id) && !tracker.launchpadOpen) { release(p) }
+            release(p)
             piles[id] = nil
             pileFrames[id] = nil
-            launchpadPileIDs.remove(id)
         }
 
         // A pile on top of each surface whose top edge is on this screen.
         let menuBarBottom = visibleFrame.maxY
-        for s in front where piles[s.id] == nil {
+        for s in surfaces where piles[s.id] == nil {
             let top = s.frame.maxY
             // Windows pushed up under the menu bar get no snow; widgets and icons always do.
             let limit = s.kind == .window ? menuBarBottom - 2 : screenFrame.maxY - 20
@@ -95,21 +85,15 @@ final class SnowView: NSView {
             let maxH = s.kind == .window ? Tuning.windowPileMax : Tuning.iconPileMax
             piles[s.id] = Pile(x: x0, topY: top, width: x1 - x0, maxHeight: maxH)
             pileFrames[s.id] = s.frame
-            if s.kind == .launchpadIcon { launchpadPileIDs.insert(s.id) }
         }
 
         // Hide snow that's behind something in front of it.
-        if tracker.launchpadOpen {
-            for s in hidden { piles[s.id]?.updateMask(occluders: [screenFrame]) }
-            for s in front { piles[s.id]?.updateMask(occluders: []) }
-        } else {
-            let windowFrames = tracker.windows.map { $0.frame }
-            for (i, s) in tracker.windows.enumerated() {
-                piles[s.id]?.updateMask(occluders: Array(windowFrames[0..<i]))
-            }
-            for s in tracker.desktopIcons {           // desktop icons sit behind every window
-                piles[s.id]?.updateMask(occluders: windowFrames)
-            }
+        let windowFrames = tracker.windows.map { $0.frame }
+        for (i, s) in tracker.windows.enumerated() {
+            piles[s.id]?.updateMask(occluders: Array(windowFrames[0..<i]))
+        }
+        for s in tracker.desktopIcons {           // desktop icons sit behind every window
+            piles[s.id]?.updateMask(occluders: windowFrames)
         }
 
         syncGround(dock: tracker.dock, windows: tracker.windows)

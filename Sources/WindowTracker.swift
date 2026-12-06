@@ -1,12 +1,12 @@
 // Finds the surfaces snow can land on, in global screen coordinates
 // (origin at the bottom-left of the main screen, y going up, like the rest of AppKit):
-// app windows, desktop widgets, desktop icons, the Dock, and Launchpad's app icons.
+// app windows, desktop widgets, desktop icons and the Dock.
 
 import Cocoa
 import ApplicationServices
 
 final class WindowTracker {
-    enum Kind { case window, widget, desktopIcon, launchpadIcon }
+    enum Kind { case window, widget, desktopIcon }
 
     struct Surface {
         let id: Int
@@ -18,10 +18,6 @@ final class WindowTracker {
     private(set) var windows: [Surface] = []
     /// Icons on the desktop (they sit behind every window).
     private(set) var desktopIcons: [Surface] = []
-    /// Launchpad (or another full-screen Dock view like Mission Control) is showing.
-    private(set) var launchpadOpen = false
-    /// App and folder icons inside Launchpad.
-    private(set) var launchpadIcons: [Surface] = []
     /// The Dock's icon strip, when Accessibility access is granted and the Dock is visible.
     private(set) var dock: CGRect?
 
@@ -68,33 +64,15 @@ final class WindowTracker {
         return v
     }
 
-    // MARK: Dock, Launchpad and desktop icons (need Accessibility)
+    // MARK: Dock and desktop icons (need Accessibility)
 
     func scanDock() {
         guard AXIsProcessTrusted(), let dockApp = runningApp("com.apple.dock") else {
-            dock = nil; launchpadOpen = false; launchpadIcons = []
+            dock = nil
             return
         }
         let app = AXUIElementCreateApplication(dockApp.processIdentifier)
-        var stripFrame: CGRect?
-        var overlay: AXUIElement?
-        for child in children(of: app) {
-            if role(of: child) == (kAXListRole as String) {
-                if stripFrame == nil { stripFrame = frame(of: child) }
-            } else if let f = frame(of: child), f.width > 400, f.height > 300 {
-                overlay = child     // Launchpad / Mission Control
-            }
-        }
-        dock = stripFrame
-        var icons: [CGRect] = []
-        if let o = overlay {
-            collectIcons(in: o, depth: 0, into: &icons, roles: ["AXButton", "AXDockItem", "AXImage"])
-        }
-        // Only treat it as Launchpad when it really shows a grid of icons.
-        launchpadOpen = icons.count >= 4
-        launchpadIcons = launchpadOpen
-            ? icons.map { Surface(id: WindowTracker.iconID($0, salt: 2), frame: $0, kind: .launchpadIcon) }
-            : []
+        dock = children(of: app).first { role(of: $0) == (kAXListRole as String) }.flatMap { frame(of: $0) }
     }
 
     func scanDesktopIcons() {

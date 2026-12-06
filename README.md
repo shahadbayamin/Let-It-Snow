@@ -22,7 +22,6 @@
 
 - 🌨️ **Snow over everything** – flakes drift over all your apps, and clicks go right through.
 - 🏔️ **It piles up** – snow settles on top of windows, desktop widgets, desktop icons and the Dock (matching its exact width).
-- 🚀 **Launchpad too** – open Launchpad and little snow caps form on your apps and folders.
 - 🪟 **Move a window, it falls** – drag or close a window and its snow slides off.
 - 🖱️ **Brush it away** – sweep the mouse through the snow and it scatters.
 - 🌪️ **Light, Normal or Blizzard** – pick the intensity from the menu bar.
@@ -66,7 +65,7 @@ To remove it, double-click **`Uninstall Let It Snow.command`**.
 ## Permissions
 
 To let the snow sit on the Dock, Let It Snow asks for **Accessibility** access
-(System Settings → Privacy & Security → Accessibility). It only reads where the Dock, desktop icons and Launchpad icons are on screen, never what's in them.
+(System Settings → Privacy & Security → Accessibility). It only reads where the Dock and desktop icons are on screen, never what's in them.
 Without the permission it still snows, and the snow piles up along the bottom of the screen.
 
 ## How it works
@@ -75,7 +74,7 @@ Without the permission it still snows, and the snow piles up along the bottom of
 |---|---|
 | Transparent overlay windows | One borderless, click-through `NSWindow` per screen, above everything, on every Space |
 | `CGWindowListCopyWindowInfo` | Finds the other apps' windows so snow can land on them |
-| Accessibility API | Reads where the Dock, desktop icons and Launchpad icons are |
+| Accessibility API | Reads where the Dock and desktop icons are |
 | Snow piles | Each surface is a row of columns that fill up, with snow sliding to lower neighbours |
 | Core Graphics | Draws the piles and copies pre-drawn flake sprites, up to 30 fps, off the main thread |
 | Power saving | The timer stops when screens sleep, the session locks, or there is nothing left to draw |

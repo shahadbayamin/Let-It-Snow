@@ -17,6 +17,6 @@ enum Tuning {
     static let maxFlakesPerScreen = 3000
     static let framesPerSecond: Double = 30
     static let windowScanInterval: Double = 0.25
-    static let dockScanInterval: Double = 0.3      // also notices Launchpad opening
+    static let dockScanInterval: Double = 1.0
     static let desktopIconScanInterval: Double = 2.0
 }
